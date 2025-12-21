@@ -56,7 +56,7 @@ export default function Header() {
         </div>
 
         <nav className="flex-1 p-4 overflow-y-auto">
-          <Link
+          {/* <Link
             to="/"
             onClick={() => setIsOpen(false)}
             className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-800 transition-colors mb-2"
@@ -69,7 +69,6 @@ export default function Header() {
             <span className="font-medium">Home</span>
           </Link>
 
-          {/* Demo Links Start */}
 
           <Link
             to="/demo/start/server-funcs"
@@ -125,8 +124,8 @@ export default function Header() {
                 <ChevronRight size={20} />
               )}
             </button>
-          </div>
-          {groupedExpanded.StartSSRDemo && (
+          </div> */}
+          {/* {groupedExpanded.StartSSRDemo && (
             <div className="flex flex-col ml-4">
               <Link
                 to="/demo/start/ssr/spa-mode"
@@ -167,9 +166,9 @@ export default function Header() {
                 <span className="font-medium">Data Only</span>
               </Link>
             </div>
-          )}
+          )} */}
 
-          <Link
+          {/* <Link
             to="/demo/tanstack-query"
             onClick={() => setIsOpen(false)}
             className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-800 transition-colors mb-2"
@@ -180,6 +179,18 @@ export default function Header() {
           >
             <Network size={20} />
             <span className="font-medium">TanStack Query</span>
+          </Link> */}
+          <Link
+            to="/admin"
+            onClick={() => setIsOpen(false)}
+            className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-800 transition-colors mb-2"
+            activeProps={{
+              className:
+                'flex items-center gap-3 p-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 transition-colors mb-2',
+            }}
+          >
+            <Network size={20} />
+            <span className="font-medium">Admin</span>
           </Link>
 
           {/* Demo Links End */}
