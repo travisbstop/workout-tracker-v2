@@ -85,8 +85,8 @@ function RouteComponent() {
                     <input
                       id={field.name}
                       name={field.name}
-                      value={field.state.value}
-                      onChange={(e) => field.handleChange(e.target.value)}
+                      checked={field.state.value}
+                      onChange={(e) => field.handleChange(e.target.checked)}
                       type="checkbox"
                     />
                   </>
