@@ -20,7 +20,17 @@ export const getServerExercise = createServerFn({ method: 'GET' })
   })
 
 interface UpdateServerExercisePayload {
-  name: string
-  description: string
+  exerciseId: string
+  exerciseName: string
+  exerciseDescription: string
   isBodyWeight: boolean
 }
+
+export const updateServerExercise = createServerFn({ method: 'POST' })
+  .inputValidator((data: UpdateServerExercisePayload) => data)
+  .handler(({ data }) => {
+    const sql = getDbConnection()
+    return sql`UPDATE exercises
+    SET exercise_name=${data.exerciseName}, exercise_description=${data.exerciseDescription}, is_body_weight=${data.isBodyWeight}
+    WHERE exercise_id=${data.exerciseId}`
+  })
